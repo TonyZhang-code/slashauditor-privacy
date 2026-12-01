@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlashAuditor 浏览器 Agent · 隐私政策</title>
+<style>
+  :root{--ink:#18181b;--quiet:#52525b;--line:#e4e4e7;--bg:#fff;--accent:#2563eb}
+  @media (prefers-color-scheme: dark){:root{--ink:#e4e4e7;--quiet:#a1a1aa;--line:#3f3f46;--bg:#18181b;--accent:#60a5fa}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
+  h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+  .meta{color:var(--quiet);font-size:14px} a{color:var(--accent)} li{margin:4px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px} td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  .en{margin-top:56px}
+</style>
+</head>
+<body>
+<main>
+<h1>SlashAuditor 浏览器 Agent 隐私政策</h1>
+<p class="meta">生效日期：2026 年 11 月 25 日 · 发布者：【发布者名称】 · 联系方式：【联系邮箱】</p>
+
+<p>SlashAuditor 浏览器 Agent（以下称“本扩展”）是一个浏览器自动化助手：你用一句话描述任务，本扩展把<strong>你明确交出去的那个标签页</strong>的页面内容发给<strong>你自己（或你所在单位）配置的后端服务</strong>，后端调用其配置的大模型决定下一步，再让本扩展在该标签页里点击、输入、滚动。本政策说明本扩展处理哪些数据、发到哪里、怎么保护。</p>
+
+<h2>1. 核心原则</h2>
+<ul>
+  <li><strong>按标签页授权。</strong>只有你在侧边栏点击“交给 Agent”之后，本扩展才会读取并操作该标签页；你可以随时点“收回控制”或浏览器顶部横幅上的“取消”立即停止。未交出的标签页，本扩展不读取、不注入脚本。</li>
+  <li><strong>数据只发往你配置的后端。</strong>后端地址由你在设置页填写（通常由你的单位管理员提供，可以是内网地址）。本扩展的开发者<strong>不运营任何收集数据的服务器</strong>，不会收到你的页面内容、指令或令牌。</li>
+  <li><strong>不出售、不用于广告。</strong>本扩展不包含任何统计、广告或第三方跟踪代码。</li>
+</ul>
+
+<h2>2. 本扩展处理的数据</h2>
+<table>
+  <tr><th>数据</th><th>何时处理</th><th>发往</th></tr>
+  <tr><td>被控标签页的网址、标题</td><td>交出标签页时、页面跳转时</td><td>你配置的后端</td></tr>
+  <tr><td>被控标签页的页面内容：可交互元素的名称、文字、表单项的值（<strong>密码框内容不读取</strong>，并会在其他位置抹掉密码值）</td><td>agent 执行任务、需要看页面时</td><td>你配置的后端</td></tr>
+  <tr><td>被控标签页的截图</td><td>agent 调用截图动作时；动作缩略图只在本地侧边栏显示</td><td>截图动作的结果发往你配置的后端</td></tr>
+  <tr><td>你在侧边栏输入的指令、你对不可逆动作的批准 / 拒绝</td><td>你发送时</td><td>你配置的后端</td></tr>
+  <tr><td>后端地址、设备令牌、外观偏好</td><td>你在设置页保存时</td><td>只存在本机浏览器（chrome.storage.local）；令牌在连接时用于向你的后端证明身份</td></tr>
+  <tr><td>已授权的标签页编号、会话编号</td><td>使用期间</td><td>只存在本机浏览器会话存储（chrome.storage.session），关闭浏览器即清除</td></tr>
+</table>
+
+<h2>3. 后端和模型如何处理数据</h2>
+<p>后端服务由你或你的单位部署和管理，不由本扩展开发者运营。后端会把页面内容和你的指令发送给<strong>后端管理员配置的大模型服务</strong>（可以是内网部署的模型，也可以是第三方模型 API），并可能保存会话记录、操作流水、截图和判断记录用于审计。这些数据的保存期限、访问权限和对外传输，由后端的部署方决定并负责，请向你的单位管理员了解其数据政策。</p>
+
+<h2>4. 本扩展使用的浏览器权限</h2>
+<ul>
+  <li><strong>sidePanel</strong>：显示对话侧边栏。</li>
+  <li><strong>scripting</strong>：仅在你交出的标签页中注入读取 / 操作脚本。</li>
+  <li><strong>debugger</strong>：在你交出的标签页上发送真实的鼠标、键盘事件并截图；挂上时 Chrome 会在顶部显示“正在调试此浏览器”的横幅，点“取消”即收回控制。</li>
+  <li><strong>storage</strong>：在本机保存后端地址、令牌和偏好。</li>
+  <li><strong>所有网站的访问权限</strong>：你要操作的业务系统网址在安装前无法预知（多为企业内网），并需要连接你填写的后端地址。权限只在你交出某个标签页时才实际用于该标签页。</li>
+</ul>
+
+<h2>5. 数据安全</h2>
+<ul>
+  <li>建议你的后端使用 HTTPS / WSS；内网部署时数据不离开单位网络（模型是否在内网取决于后端配置）。</li>
+  <li>设备令牌可在用户平台随时吊销；卸载本扩展会删除本机保存的全部设置。</li>
+  <li>不可逆动作（删除、提交等）默认需要你在侧边栏批准后才会执行。</li>
+</ul>
+
+<h2>6. 儿童</h2>
+<p>本扩展面向企业和机构用户，不面向 14 周岁以下儿童，也不会有意收集儿童的个人信息。</p>
+
+<h2>7. 政策变更与联系</h2>
+<p>本政策如有变更，会在本页面更新并修改生效日期。如有问题，请联系：【联系邮箱】。</p>
+
+<div class="en">
+<h1>Privacy Policy (English)</h1>
+<p class="meta">Effective: November 25, 2026 · Publisher: [Publisher name] · Contact: [Contact email]</p>
+<p>SlashAuditor Browser Agent ("the extension") is a browser automation assistant. When — and only when — you explicitly hand a tab over in the side panel, the extension reads that tab's content and sends it to <strong>the backend server you configure</strong> in the options page (typically run by you or your organization, often on an intranet). That backend calls the language model its administrator configured and tells the extension what to click, type or scroll in that tab.</p>
+<ul>
+  <li><strong>Data processed:</strong> URL and title of the controlled tab; names, text and form values of interactive elements on that page (password fields are never read); screenshots of the controlled tab when the agent requests one; your instructions and approve/reject decisions. These are sent only to your configured backend.</li>
+  <li><strong>Stored locally only:</strong> backend address, device token and appearance preference (chrome.storage.local); authorized tab IDs and conversation IDs (chrome.storage.session, cleared when the browser closes).</li>
+  <li><strong>No developer servers:</strong> the extension developer does not operate any server that receives your data. No analytics, ads or third-party trackers are included. Data is never sold or used for unrelated purposes, advertising, or creditworthiness.</li>
+  <li><strong>Backend and model:</strong> retention, access and onward transfer to the model provider are controlled by whoever operates the backend. Ask your administrator for their data policy.</li>
+  <li><strong>Control:</strong> click "Take back control" or "Cancel" on Chrome's debugging banner to stop at any time. Irreversible actions require your approval by default. Uninstalling removes all locally stored settings.</li>
+</ul>
+<p>Questions: [Contact email].</p>
+</div>
+</main>
+</body>
+</html>
